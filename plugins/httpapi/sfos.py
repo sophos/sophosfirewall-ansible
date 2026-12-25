@@ -30,7 +30,7 @@ class HttpApi(HttpApiBase):
         """Send request to the firewall using sophosfirewall-python SDK.
 
         Args:
-            method_name (function): The SDK method to call.
+            method_name (str): The SDK method to call.
             module_args (dict): Arguments to pass to the SophosFirewall object method.
         """
         client = SophosFirewall(self.connection.get_option('remote_user'),
