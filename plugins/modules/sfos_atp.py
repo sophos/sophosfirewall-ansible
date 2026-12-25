@@ -29,10 +29,10 @@ options:
         description: Configure inspection of only untrusted or both trusted and untrusted content
         type: str
         choices: ["all", "untrusted"]
-    logging_policy:
+    log_policy:
         description: Configure logging policy
         type: str
-        choices: ["Log only", "Log and Drop"]
+        choices: ["Log Only", "Log and Drop"]
     state:
         description:
             - Use C(query) to retrieve or C(updated) to modify
@@ -49,7 +49,7 @@ EXAMPLES = r"""
   sophos.sophos_firewall.sfos_atp:
     enabled: true
     inspect_content: untrusted
-    logging_policy: Log and Drop
+    log_policy: Log and Drop
     state: updated
   vars:
     ansible_command_timeout: 90
@@ -91,7 +91,7 @@ from ansible.module_utils.connection import Connection
 
 
 def get_atp(connection, module, result):
-    """Get current malware protection setting from Sophos Firewall
+    """Get current advanced threat protection settings from Sophos Firewall
 
     Args:
         connection (Connection): Ansible Connection object
@@ -117,7 +117,7 @@ def get_atp(connection, module, result):
 
 
 def update_atp(connection, module, result):
-    """Update admin settings on Sophos Firewall
+    """Update advanced threat protection settings on Sophos Firewall
 
     Args:
         connection (Connection): Ansible Connection object
@@ -156,7 +156,7 @@ def eval_changed(module, exist_settings):
 
     Args:
         module (AnsibleModule): AnsibleModule object
-        exist_settings (dict): Response from the call to get_admin_settings()
+        exist_settings (dict): Response from the call to get_atp()
 
     Returns:
         bool: Return true if any settings are different, otherwise return false
